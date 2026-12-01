@@ -27,6 +27,13 @@ Authoritative sources (read them, do not paraphrase from memory):
 - `docs/openspec-planner-prerequisites.md` in the `chriszhang08/odysseus`
   repository (author-facing P1–P11 list).
 
+## Run instructions: the GitHub auth identity
+
+When a change is released, its run instructions include a
+`GitHub auth identity: <name>` line. It is not part of the change files. The run
+exports it as `OSOW_GH_IDENTITY` before any `gh` or `git push` (see
+`odysseus-publish`); a run without the line stops rather than publish.
+
 ## `.openspec.yaml` — the machine-read contract
 
 `openspec new change` writes only `schema:` and `created:`. Every planner field

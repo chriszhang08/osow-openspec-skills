@@ -17,6 +17,12 @@ The canonical description of that shape, the procedure for choosing the correct
 `depends_on` value, and a self-check are in
 `openspec-propose/references/odysseus-planner-shape.md`.
 
+## Run instructions
+
+A run's instructions also carry a `GitHub auth identity: <name>` line. The
+`odysseus-publish` skill has the run `export OSOW_GH_IDENTITY=<name>` before any
+`gh` or `git push`, and stop and report if the line is missing.
+
 ## Skills
 
 | Skill                                                     | Planner-shape duty                                                 |
