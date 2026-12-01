@@ -10,7 +10,8 @@ edit it.** It is a starting point, not a standard: the whole reason this lives
 here rather than in Odysseus is that publishing is repository-specific.
 Odysseus supplies the _variables_ — which change, which branch, which base —
 and this file supplies the _procedure_. Odysseus supplies no credentials; the
-agent-canvas backend server provides yours in your environment.
+agent-canvas image provides your credential, scoped to the run's GitHub auth
+identity.
 
 ## What Odysseus gives you, and what you must not change
 
@@ -32,22 +33,23 @@ unpublished and its release halts.
 ## The credential you use, and where it comes from
 
 Odysseus does not supply credentials. It injects nothing into a run and keeps
-no credential vault of its own. The one secret this skill uses is provided by
-the **agent-canvas backend server**, which puts it in your run's environment:
+no credential vault of its own. You publish as a **GitHub App identity**, and
+the run's instructions name it on a line of the form:
 
-| Variable | Used for |
-| --- | --- |
-| `GITHUB_TOKEN` | Fetching, pushing the branch and opening the pull request |
+```
+GitHub auth identity: <name>
+```
 
-**Check before you start.** Confirm it is set and non-empty (for example
-`[ -n "$GITHUB_TOKEN" ]`). Never print, echo or log its value.
+The agent-canvas image provides the credential: its `gh` wrapper and git
+credential helper mint a short-lived token for that identity when
+`OSOW_GH_IDENTITY` names it. There is no personal access token to look for, and
+you never print, echo or log any credential.
 
-**If it is missing, flag it in the conversation.** agent-canvas should always
-provide it, so a missing variable is a misconfiguration of the backend server,
-not something for you to fix. State which step it blocks. Do not borrow another
-credential (a personal token, Infisical credentials, a credential helper),
-mint one, or otherwise work around the gap. Finish whatever work does not need
-it, then stop and report it.
+**No fallback.** If a push or `gh` command fails for authentication under the
+exported identity, report the failure and stop. Do not look for, ask for, or
+use another credential (a personal token, Infisical credentials, a different
+identity, matching on the repository owner), and do not mint one. Finish
+whatever work does not need it, then report which step is blocked.
 
 ## How Odysseus learns the pull request opened
 
@@ -64,7 +66,9 @@ yourself, and do not go looking for `ODYSSEUS_URL` or
 
 ## Steps
 
-0. Check that `GITHUB_TOKEN` is in your environment. Flag it if missing.
+0. Read the `GitHub auth identity` line of your run instructions. If it is
+   absent, stop and report the missing line; do not publish. Otherwise run
+   `export OSOW_GH_IDENTITY=<name>` before any `gh` or `git push`.
 1. Fetch, and create the base branch from the repository's default branch if
    it does not exist yet. A base branch is chosen by a human in the Odysseus
    panel and may not have been created; Odysseus has no push credential into
