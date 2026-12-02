@@ -16,13 +16,10 @@ prerequisite refuses the **whole** OSOW for that pull request.
 
 Authoritative sources (read them, do not paraphrase from memory):
 
-- `openspec/specs/osow-planning/spec.md`, requirement *A change that does not
-  meet the planner prerequisites refuses the whole OSOW* (until
-  `replace-change-batching-with-osow-dag` is archived, read the delta at
-  `openspec/changes/replace-change-batching-with-osow-dag/specs/osow-planning/spec.md`).
-- `openspec/specs/openspec-master-store/spec.md`, requirement *A change's
-  planner metadata is read from its own metadata file* (same caveat: read the
-  delta under the active change until it is archived).
+- `openspec/specs/backend/osow-planning/spec.md`, requirement *A change that
+  does not meet the planner prerequisites refuses the whole OSOW*.
+- `openspec/specs/backend/openspec-master-store/spec.md`, requirement *A
+  change's planner metadata is read from its own metadata file*.
 - `openspec/config.yaml` → `rules.proposal` (the `## Depends On` rule).
 - `docs/openspec-planner-prerequisites.md` in the `chriszhang08/odysseus`
   repository (author-facing P1–P11 list).

@@ -437,19 +437,20 @@ The change is implemented! One more step—let's archive it.
 
 When a change is complete, we archive it. The archive path is derived from `planningHome.changesDir` and the date.
 
-Archived changes become your project's decision history—you can always find them later to understand why something was built a certain way.
+An archived change is pruned to its `.openspec.yaml` alone: enough for later changes to depend on it, nothing more. The proposal, design and tasks stay in git history, and the main specs now carry what it decided.
 ```
 
 **DO:** Archive the change (`--yes` answers the confirmation prompts, which you cannot answer from a tool call):
 ```bash
 openspec archive "<name>" --yes
+find "<planningHome.changesDir>/archive/<target-name>" -mindepth 1 ! -name .openspec.yaml -delete
 ```
 
 **SHOW:**
 ```
 Archived to: `<planningHome.changesDir>/archive/<target-name>/` (the target name prepends today's date, unless the name already starts with a `YYYY-MM-DD-` prefix — then it is kept as-is, no second date)
 
-The change is now part of your project's history. The code is in your codebase, the decision record is preserved.
+The change is now part of your project's history. The code is in your codebase, the decision record is in git history.
 ```
 
 ---
