@@ -31,7 +31,7 @@ A run's instructions also carry a `GitHub auth identity: <name>` line. The
 | `openspec-new-change`, `openspec-ff-change`               | Write the metadata right after scaffolding; ff runs the self-check |
 | `openspec-continue-change`, `openspec-update-change`      | Keep `.openspec.yaml` and `## Depends On` coherent                 |
 | `openspec-verify-change`                                  | Reports shape failures as CRITICAL                                 |
-| `openspec-archive-change`, `openspec-bulk-archive-change` | Archived changes count as satisfied dependencies                   |
+| `openspec-archive-change`, `openspec-bulk-archive-change` | Archived changes count as satisfied dependencies; prune each to its `.openspec.yaml` |
 | others                                                    | Reference the shape for awareness                                  |
 
 ## Using it as a submodule

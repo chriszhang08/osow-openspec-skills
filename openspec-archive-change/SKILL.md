@@ -161,9 +161,17 @@ Audit open changes against their pull requests, then archive the ones that have 
    mv "<changeRoot>" "<planningHome.changesDir>/archive/<target-name>"
    ```
 
+   Then prune the archived directory to a tombstone. An archived change keeps **only** its `.openspec.yaml`, which is all the planner needs to treat the id as a satisfied dependency (P7). Every other file — proposal, design, tasks, delta specs — is deleted; it stays in git history:
+
+   ```bash
+   find "<planningHome.changesDir>/archive/<target-name>" -mindepth 1 ! -name .openspec.yaml -delete
+   ```
+
+   Never prune before the sync above has been verified: once pruned, the delta specs are only recoverable from git.
+
 7. **Commit**
 
-   Commit the archive move and any synced main specs in one commit with the message `chore(openspec): archive <ids>`, where `<ids>` is the comma-separated list of change ids archived in this run. Stage only the archived change directories and the spec files the sync touched.
+   Commit the archive move, the pruning and any synced main specs in one commit with the message `chore(openspec): archive <ids>`, where `<ids>` is the comma-separated list of change ids archived in this run. Stage only the archived change directories and the spec files the sync touched.
 
 8. **Display summary**
 
@@ -195,7 +203,7 @@ Audit open changes against their pull requests, then archive the ones that have 
 - Never archive a change whose PR is unmerged; leave it open and report it
 - Never archive a merged change with unchecked tasks without asking the user first
 - Don't block archive on other warnings - just inform and confirm
-- Preserve .openspec.yaml when moving to archive (it moves with the directory)
+- An archived change is a tombstone: keep only its `.openspec.yaml` and delete every other file in the archived directory
 - Show clear summary of what happened
 - If sync is requested, run the `openspec-sync-specs` workflow inline (agent-driven)
 - Never archive while a spec sync is still in flight — run the sync inline and verify the main specs before moving `changeRoot`

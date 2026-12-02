@@ -208,7 +208,10 @@ This skill allows you to batch-archive changes, handling spec conflicts intellig
       ```bash
       mkdir -p "<planningHome.changesDir>/archive"
       mv "<changeRoot>" "<planningHome.changesDir>/archive/<target-name>"
+      find "<planningHome.changesDir>/archive/<target-name>" -mindepth 1 ! -name .openspec.yaml -delete
       ```
+
+      The second command prunes the archived directory to a tombstone: only `.openspec.yaml` remains, which is what the planner reads to treat the id as a satisfied dependency (P7). The rest stays in git history. Run it only after step b has verified the sync.
 
    d. **Track outcome** for each change:
       - Success: archived successfully
@@ -323,7 +326,7 @@ No active changes found. Create a new change to get started.
 - Use single confirmation for entire batch
 - Never archive after the user cancels the confirmation — a cancelled batch archives nothing
 - Track and report all outcomes (success/skip/fail)
-- Preserve .openspec.yaml when moving to archive
+- An archived change is a tombstone: keep only its `.openspec.yaml` and delete every other file in the archived directory
 - Archive directory target uses current date: YYYY-MM-DD-<name>; a name that already starts with a `YYYY-MM-DD-` prefix is used as-is (never stack a second date)
 - If archive target exists, fail that change but continue with others
 - If sync is requested, run the `openspec-sync-specs` workflow inline (agent-driven) for each change with included delta specs
