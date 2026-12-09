@@ -45,10 +45,11 @@ credential helper mint a short-lived token for that identity when
 `OSOW_GH_IDENTITY` names it. There is no personal access token to look for, and
 you never print, echo or log any credential.
 
-**No fallback.** If a push or `gh` command fails for authentication under the
-exported identity, report the failure and stop. Do not look for, ask for, or
-use another credential (a personal token, Infisical credentials, a different
-identity, matching on the repository owner), and do not mint one. Finish
+**Limited fallback.** If the run instructions name no identity, fall back to the
+repository owner's identity (see step 0). Beyond that, if a push or `gh` command
+fails for authentication under the exported identity, report the failure and
+stop. Do not look for, ask for, or use another credential (a personal token,
+Infisical credentials, a different identity), and do not mint one. Finish
 whatever work does not need it, then report which step is blocked.
 
 ## How Odysseus learns the pull request opened
@@ -66,9 +67,17 @@ yourself, and do not go looking for `ODYSSEUS_URL` or
 
 ## Steps
 
-0. Read the `GitHub auth identity` line of your run instructions. If it is
-   absent, stop and report the missing line; do not publish. Otherwise run
-   `export OSOW_GH_IDENTITY=<name>` before any `gh` or `git push`.
+0. Resolve the identity, in this order:
+   1. If `OSOW_GH_IDENTITY` is already set, use it.
+   2. Otherwise, if the run instructions have a `GitHub auth identity: <name>`
+      line, run `export OSOW_GH_IDENTITY=<name>`.
+   3. Otherwise, fall back to the owner of the repository you were given:
+      `export OSOW_GH_IDENTITY=chriszhang08` if the owner is `chriszhang08`, or
+      `export OSOW_GH_IDENTITY=EkkoLLM` if the owner is `EkkoLLM`.
+   4. If the owner is neither, stop and report the missing identity; do not
+      publish.
+
+   Do this before any `gh` or `git push`.
 1. Fetch, and create the base branch from the repository's default branch if
    it does not exist yet. A base branch is chosen by a human in the Odysseus
    panel and may not have been created; Odysseus has no push credential into
